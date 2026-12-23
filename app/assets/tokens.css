@@ -1,0 +1,32 @@
+/* ÚNICO lugar donde se escriben colores. En el resto del proyecto: var(--nombre). Guía: DISENO.md */
+:root {
+  /* Texto, de más a menos fuerte */
+  --ink: #1d2029; --ink-2: #2b2d35; --text-strong: #4d535e; --text: #565c67; --title: #656a75;
+  --soft: #7c8089; --faint: #9a9ea7; --mute: #a6a9b1; --on-dark: #fff;
+  /* Fondos */
+  --surface: #fff; --surface-2: #fdfdfd; --surface-3: #fafafa; --surface-4: #f6f6f6; --surface-glass: rgb(255 255 255 / .75);
+  --hover: #f3f3f3; --active: #ededec;
+  /* Líneas */
+  --line: #f0f0f0; --line-2: #ebebeb; --line-3: #dedede;
+  /* Acción principal */
+  --dark: #2f3035; --dark-hover: #222; --dark-grad: linear-gradient(#414141, #2b2b2b);
+  /* Acentos */
+  --pink: #f43f6b; --green: #1fc15f; --violet: #6d57f0; --blue: #24c4f8; --orange: #eba24f;
+  --focus: #b3a9f7; --focus-soft: #d9d4fb;
+  /* Estados: fondo suave + texto legible */
+  --gray-bg: #f0f0f1; --gray-text: #565c67; --violet-bg: #eeebff; --violet-text: #5b45e6;
+  --blue-bg: #e2f3fe; --blue-text: #1669a8; --green-bg: #e0f7e9; --green-text: #14733a;
+  --orange-bg: #fdf0df; --orange-text: #935409; --red-bg: #fee8ed; --red-text: #c01f48;
+  /* Código */
+  --code-tag: #e5305f; --code-id: #1fb457; --code-str: #dcaa1c; --code-key: #19b1ea; --code-punct: #8d929b; --code-comment: #a7abb3;
+  /* Magic AI: solo para funciones de IA */
+  --ai: linear-gradient(90deg, #bdb5f7 0%, #c1b6ee 28%, #dca98a 68%, #eba650 100%);
+  --ai-text: linear-gradient(90deg, #b9b0f3, #cfb0c4 50%, #eba650); --ai-line: rgb(150 110 90 / .28);
+  /* Marco de la app */
+  --bg-app: linear-gradient(115deg, #eee 0%, #f3f3f3 25%, #f7f7f7 45%, #f1f1f1 60%, #f6f6f6 100%);
+  --bg-window: linear-gradient(180deg, #f9f9f9, #fcfcfc 30%, #f9f9f9);
+  --bg-panel: linear-gradient(100deg, #fbfbfb 0%, #fdfdfd 14%, #fff 28%, #fafafa 42%, #fdfdfd 56%, #fff 80%);
+  /* Sombras y capas */
+  --shadow-1: 0 1px 1px rgb(0 0 0 / .025); --shadow-2: 0 2px 8px rgb(0 0 0 / .06);
+  --shadow: 0 12px 40px rgb(20 20 30 / .14), 0 2px 6px rgb(20 20 30 / .06); --scrim: rgb(30 30 40 / .2);
+}
