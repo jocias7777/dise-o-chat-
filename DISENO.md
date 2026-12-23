@@ -8,14 +8,15 @@ This guide is mandatory for any person or bot that touches the interface.
 
 ## 1. Rules that are never broken
 
-1. **Reuse before creating.** Look in section 5 first. If the piece exists, use it.
+1. **Reuse before creating.** Look in section 6 first. If the piece exists, use it.
 2. **Do not install libraries** for components, icons, styles or fonts (Tailwind, Nuxt UI, Vuetify, Lucide, etc.) without the user's permission.
 3. **Do not write colors.** No `#fff`, `rgb()` or `white`. Only `var(--name)` from `app/assets/tokens.css`.
 4. **No loose SVGs and no emojis as icons.** Only `<AppIcon name="…" />`.
 5. **Do not change shared pieces** to fix a single module: that changes the whole project. If something is missing, ask.
 6. **Do not use `alert()`, `confirm()` or `prompt()`.** Use `toast()` or `<UiConfirm>`.
 7. **Do not use** `!important`, SCSS, or `<style>` without `scoped`.
-8. **Do not disable or edit the check** to make it pass. Fix the code.
+8. **Do not rebuild the layout.** The rail, the sidebar and the panel already exist (section 4). A module only fills the content area.
+9. **Do not disable or edit the check** to make it pass. Fix the code.
 
 ## 2. Look and feel
 
@@ -77,7 +78,85 @@ Inter for everything and JetBrains Mono only for code. Both are already set: do 
 - **Shadows:** `--shadow-1` card · `--shadow-2` floating bar · `--shadow` dialog and menu.
 - **Mobile:** the breakpoint is `@media (max-width: 860px)`. Nothing may overflow at 390px wide.
 
-## 4. Icons
+## 4. Layout
+
+`app/layouts/default.vue` wraps every screen automatically. **A page never renders the rail, the sidebar or the panel**: it only returns its header and its content.
+
+```
+.window                full screen
+├─ AppRail             43px · main modules
+└─ .panel              rounded white panel, fills the rest
+   ├─ ChatSidebar      239px · secondary navigation
+   └─ main.main        flexible · the page goes here
+      ├─ PageHeader    48px · fixed
+      ├─ UiTabs        39px · fixed, optional
+      └─ .page-body    flexible · the only part that scrolls
+```
+
+| Area | File | Measures and style |
+|---|---|---|
+| Window | `layouts/default.vue` | Full screen, no outer frame. Background `--bg-window` |
+| Rail | `components/AppRail.vue` | 43px wide. Logo on top, 28px buttons with 14px icons, profile at the bottom. Icons only: each one needs `title` and `aria-label`. Active: `--active` |
+| Panel | `layouts/default.vue` | 11.2px margin on top, right and bottom, none on the left. Radius 14, border `--line`, background `--bg-panel` |
+| Sidebar | `components/ChatSidebar.vue` | 239px wide, right border `--line`. Rows of 28px with 14px icon and 6px gap |
+| Main | `layouts/default.vue` | Flex column that takes the remaining width |
+| Side panel | `components/ThreadPanel.vue` | 320px, to the right of the content, left border `--line`, 44px header with a close button |
+
+### Sidebar
+
+Fixed order: title and compose button · filters · main links · Favoritos · Mensajes directos · Canales.
+
+- Section title: 13px, `--title`, 24px high, with 16px above it.
+- Hover on any row and current page in the main links: `--surface-4`. The open conversation is not highlighted.
+- Counters: pink, only for unread items.
+- Only the list scrolls; title and filters stay fixed.
+
+### Screen header
+
+- Every module uses `<PageHeader icon title>`. Icon and title on the left, actions on the right.
+- Action order: filters, secondary buttons, icon buttons, and the primary action always last.
+- Only the conversation has a different header: a 38px breadcrumb (`Chat / Marketing / Conversación`) in `pages/chat/[id].vue`. Do not copy it to other modules.
+
+### Tabs
+
+- Use `<UiTabs>` directly under the header, outside `page-body`. For tabs that are links, use the `tabs`, `tab` and `sep` classes as in `pages/chat/[id].vue`.
+- **Centered.** The active tab has dark text and a dark line below. No background and no outline.
+
+### Scroll
+
+- The page itself never scrolls. Only `.page-body` or an internal list does.
+- A flex child that scrolls needs `min-height: 0`; one that truncates text needs `min-width: 0`.
+
+### Which structure to use
+
+| Screen | Structure | Example |
+|---|---|---|
+| List or table | `PageHeader` + `page-body` with search, `UiTable` and `UiPagination` | Template in section 7 |
+| Cards | `PageHeader` + `page-body` with `tiles` | `pages/people.vue` |
+| Board | `PageHeader` + `page-body` with columns | `pages/projects.vue` |
+| Calendar | `PageHeader` + `page-body` with grid | `pages/calendar.vue` |
+| Document | `PageHeader` + `page-body` with a centered 680px sheet | `components/DocEditor.vue` |
+| Conversation | Fixed header, scrolling list, fixed composer at the bottom | `pages/chat/[id].vue` |
+| Create or edit | `ModalBox` (420px) over the current screen, not a new page | `components/EventDialog.vue` |
+| Detail next to a list | Side panel of 320px | `components/ThreadPanel.vue` |
+
+### Mobile (860px or less)
+
+- The rail stays. The sidebar hides and opens over the content with the menu button, which `PageHeader` already includes.
+- The panel loses its margin and its radius.
+- The side panel floats over the content from 1100px down.
+
+### Layers
+
+`5` summary over the chat · `10` composer menus · `15` side panel · `19` sidebar backdrop · `20` sidebar · `40` call · `90` toast. Dialogs and `UiMenu` are always on top without `z-index`. Do not invent other values.
+
+### Not allowed
+
+- A second sidebar, rail or global header, or a different layout for one module.
+- Changing the width of the rail, the sidebar or the side panel.
+- `100vh`, `position: fixed` or outer margins in a page: the layout already solves the size.
+
+## 5. Icons
 
 ```vue
 <AppIcon name="calendar" />
@@ -104,7 +183,7 @@ Inter for everything and JetBrains Mono only for code. Both are already set: do 
 
 Other drawings: `<ChannelBadge icon="clover" />` for channels, `<UserAvatar avatar="jack" online />` for people, `<AvatarGroup>` for groups and `<AiMark />` for AI.
 
-## 5. Pieces: what to use for each thing
+## 6. Pieces: what to use for each thing
 
 Components are not imported: Nuxt loads them automatically.
 
@@ -149,7 +228,7 @@ Components are not imported: Nuxt loads them automatically.
 
 Real examples of the shared pieces are in `app/pages/diseno.vue`.
 
-## 6. New module
+## 7. New module
 
 1. Types in `app/types/index.ts` and mock data in `app/data/mock.ts`.
 2. Add the data to `seed()` in `app/composables/useStore.ts`. It is saved automatically from there.
@@ -247,15 +326,15 @@ function remove() {
 </style>
 ```
 
-## 7. New shared piece
+## 8. New shared piece
 
-Only if nothing similar exists in section 5 and it will be used in more than one place. Ask the user first.
+Only if nothing similar exists in section 6 and it will be used in more than one place. Ask the user first.
 
 1. Create it in `app/components/ui/Ui<Name>.vue`, with variables from `tokens.css`.
 2. It must work with the keyboard and have these states: normal, hover, focus, disabled and error if it applies.
-3. Add it to `app/pages/diseno.vue` and to the table in section 5.
+3. Add it to `app/pages/diseno.vue` and to the table in section 6.
 
-## 8. Before saying it is done
+## 9. Before saying it is done
 
 - [ ] `pnpm revisar` finishes without errors.
 - [ ] I opened the screen in the browser and compared it with `/chat/marketing`.

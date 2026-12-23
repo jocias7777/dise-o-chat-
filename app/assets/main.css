@@ -17,9 +17,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 * { scrollbar-width: thin; scrollbar-color: var(--line-3) transparent; }
 
 /* Piezas compartidas */
-.tabs { display: flex; align-items: center; height: 39px; padding: 0 15.500px 1.500px; border-bottom: 1px solid var(--line); flex: none; white-space: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.tabs { display: flex; align-items: center; justify-content: safe center; height: 39px; padding: 0 15.500px 1.500px; border-bottom: 1px solid var(--line); flex: none; white-space: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
 .tab { position: relative; display: flex; align-items: center; gap: 6px; height: 27px; margin-right: 4px; padding: 0 8.500px; border: 1px solid transparent; border-radius: 9px; color: var(--soft); flex: none; } .tab:hover { color: var(--ink); }
-.tab.on { border-color: var(--line-2); background: var(--surface-2); color: var(--ink); } .tab.on::after { content: ''; position: absolute; left: -1px; right: -1px; bottom: -7.250px; height: 1.250px; background: var(--dark); }
+.tab.on { color: var(--ink); } .tab.on::after { content: ''; position: absolute; left: -1px; right: -1px; bottom: -7.250px; height: 1.250px; background: var(--dark); }
 .sep { width: 1px; height: 14px; margin: 0 6px 0 4px; background: var(--line-3); flex: none; }
 @media (max-width: 860px) { .tabs { padding-left: 8px; padding-right: 8px; } }
 .pill { display: inline-flex; align-items: center; gap: 6px; height: 23px; padding: 0 6px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface-2); font-size: 13px; letter-spacing: -.028em; box-shadow: var(--shadow-1); white-space: nowrap; }
