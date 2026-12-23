@@ -345,4 +345,4 @@ Only if nothing similar exists in section 6 and it will be used in more than one
 - [ ] Everything that can be deleted asks for confirmation.
 - [ ] All interface text is in Spanish.
 
-The automatic check detects wrong colors, sizes, radius, icons, libraries and pieces. It does **not** detect a bad layout: you have to look at it.
+The automatic check detects wrong colors, sizes, radius, icons, libraries and pieces. It also protects the layout: fixed measures, a single rail, sidebar and header, allowed layers and breakpoints. It does **not** detect badly arranged content: you have to look at it.
